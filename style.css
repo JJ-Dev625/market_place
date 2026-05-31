@@ -1,0 +1,246 @@
+/* ==========================================================================
+   1. RESET ET BASES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* ==========================================================================
+   2. ARCHITECTURE DE L'APPLICATION (Sidebar + Main)
+   ========================================================================== */
+.app-container {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+}
+
+/* BARRE LATÉRALE (Sidebar) */
+.sidebar {
+    background-color: #1a1a24;
+    color: #ffffff;
+    padding: 20px 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    padding: 0 20px 30px 20px;
+    border-bottom: 1px solid #2d2d3a;
+}
+
+.brand-icon {
+    color: #ff6b6b;
+    margin-right: 10px;
+    font-size: 28px;
+}
+
+.brand h2 {
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.menu {
+    margin-top: 20px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    color: #a0a0b0;
+    text-decoration: none;
+    padding: 15px 20px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.menu-item span {
+    margin-right: 15px;
+    font-size: 20px;
+}
+
+.menu-item:hover, .menu-item.active {
+    color: #ffffff;
+    background-color: #252538;
+}
+
+.menu-item.active {
+    border-left: 4px solid #ff6b6b;
+    font-weight: bold;
+}
+
+/* ZONE PRINCIPALE DE CONTENU */
+.main-content {
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.main-header h1 {
+    font-size: 26px;
+    color: #1a1a24;
+    margin-bottom: 20px;
+}
+
+.form-section {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.section-title-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-title-area h2 {
+    font-size: 22px;
+    color: #2d2d3a;
+}
+
+/* BANNIÈRE D'AIDE */
+.help-banner {
+    display: flex;
+    align-items: center;
+    background-color: #e8f4fd;
+    color: #1d6fa5;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.help-banner span {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+.help-banner a {
+    color: #1d6fa5;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   3. BLOCS FORMULAIRE ET CARTES (Steps)
+   ========================================================================== */
+.card-step {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.card-step h3 {
+    font-size: 18px;
+    color: #1a1a24;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.step-number {
+    background-color: #1a1a24;
+    color: #fff;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #4a4a5a;
+    font-size: 14px;
+}
+
+input[type="text"], input[type="number"], textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: #fafafa;
+    transition: border-color 0.2s;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #ff6b6b;
+    background-color: #fff;
+}
+
+/* ==========================================================================
+   4. COMPOSANT SUGGESTION AUTOMATIQUE & BOUTONS LIENS
+   ========================================================================== */
+#suggestion-wrapper {
+    transition: all 0.3s ease-in-out;
+}
+
+.suggestion-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #e8f4fd; /* Changement de couleur pour matcher l'aperçu vert/bleu clair */
+    border: 1px solid #bde0fe;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+.suggestion-info {
+    display: flex;
+    align-items: center;
+}
+
+.suggestion-icon {
+    font-size: 28px;
+    color: #1d6fa5;
+    margin-right: 15px;
+    background: #fff;
+    padding: 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.suggestion-info h4 {
+    font-size: 16px;
+    color: #1a1a24;
+    font-weight: 600;
+}
+
+.suggestion-meta {
+    font-size: 12px;
+    color: #5c677d;
+    margin-top: 2px;
+}
+
+.btn-confirm {
+    background-color: #2ec4b6;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2
+    }
